@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFINITY GAME CLUB</title>
+    <style>
+        /* CSS resets and variables */
+        :root {
+            --bg-color: #050505;
+            --surface-color: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-color: #b026ff;
+            --accent-glow: 0 0 15px rgba(176, 38, 255, 0.6), 0 0 30px rgba(176, 38, 255, 0.4);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+            text-shadow: var(--accent-glow);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--accent-color);
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--accent-glow);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 0 25px rgba(176, 38, 255, 0.8), 0 0 50px rgba(176, 38, 255, 0.6);
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            background: rgba(5, 5, 5, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(176, 38, 255, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            text-shadow: var(--accent-glow);
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 1rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(176, 38, 255, 0.15) 0%, var(--bg-color) 70%);
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: var(--accent-glow);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .price-card {
+            background: var(--surface-color);
+            border: 1px solid rgba(176, 38, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--accent-glow);
+            border-color: var(--accent-color);
+        }
+
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-color);
+            box-shadow: var(--accent-glow);
+        }
+
+        .price-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            text-align: center;
+        }
+
+        .price-list {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .price-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+        }
+
+        .price-list li:last-child {
+            border-bottom: none;
+        }
+
+        .price-list .time {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .price-list .amount {
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: right;
+        }
+
+        .price-card .btn {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .bonuses {
+            margin-top: 3rem;
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(176, 38, 255, 0.3);
+            text-align: center;
+        }
+
+        .bonuses h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .bonus-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .bonus-item {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .bonus-item span {
+            color: var(--accent-color);
+        }
+
+        /* Specs Section */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .spec-card {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .spec-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spec-list .label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spec-list .value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Games Section */
+        .games-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .game-tag {
+            background: rgba(176, 38, 255, 0.1);
+            border: 1px solid rgba(176, 38, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .game-tag:hover {
+            background: rgba(176, 38, 255, 0.3);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(176, 38, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(176, 38, 255, 0.2);
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            text-shadow: var(--accent-glow);
+        }
+
+        .address {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .copyright {
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(5, 5, 5, 0.95);
+                flex-direction: column;
+                padding: 2rem 0;
+                text-align: center;
+                border-bottom: 1px solid var(--accent-color);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">INFINITY <span>CLUB</span></a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="#pricing">Прайс</a>
+                <a href="#specs">Характеристики</a>
+                <a href="#games">Игры</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Твоя игра.<br>Твои правила.</h1>
+            <p>Топовое железо, максимальный комфорт и атмосфера полного погружения. Присоединяйся к INFINITY GAME CLUB.</p>
+            <a href="https://wa.me/77758885506" target="_blank" class="btn">Узнать наличие мест</a>
+        </div>
+    </section>
+
+    <section id="pricing" class="container">
+        <h2>Прайс-лист</h2>
+        <div class="pricing-grid">
+            <!-- Общий зал -->
+            <div class="price-card">
+                <h3>Общий зал</h3>
+                <ul class="price-list">
+                    <li>
+                        <div>
+                            <span>1 ЧАС</span>
+                        </div>
+                        <span class="amount">500 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>2+2 АКЦИЯ</span>
+                            <span class="time">8:00 - 19:00</span>
+                        </div>
+                        <span class="amount">1000 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>ДЕНЬ ПАКЕТ</span>
+                            <span class="time">С 10:00 до 18:00</span>
+                        </div>
+                        <span class="amount">1990 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>НОЧЬ ПАКЕТ</span>
+                            <span class="time">С 23:00 до 8:00</span>
+                            <span class="time">ПТ, СБ - 2500 тг</span>
+                        </div>
+                        <span class="amount">2000 тг</span>
+                    </li>
+                </ul>
+                <a href="https://wa.me/77758885506" target="_blank" class="btn">Узнать наличие мест</a>
+            </div>
+
+            <!-- Мини зал -->
+            <div class="price-card">
+                <h3>Мини зал</h3>
+                <ul class="price-list">
+                    <li>
+                        <div>
+                            <span>1 ЧАС</span>
+                        </div>
+                        <span class="amount">700 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>2+2 АКЦИЯ</span>
+                            <span class="time">8:00 - 19:00</span>
+                        </div>
+                        <span class="amount">1400 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>ДЕНЬ ПАКЕТ</span>
+                            <span class="time">С 10:00 до 18:00</span>
+                        </div>
+                        <span class="amount">2790 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>НОЧЬ ПАКЕТ</span>
+                            <span class="time">С 23:00 до 8:00</span>
+                        </div>
+                        <span class="amount">3000 тг</span>
+                    </li>
+                </ul>
+                <a href="https://wa.me/77758885506" target="_blank" class="btn">Узнать наличие мест</a>
+            </div>
+
+            <!-- Vip gold -->
+            <div class="price-card">
+                <h3>Vip Gold</h3>
+                <ul class="price-list">
+                    <li>
+                        <div>
+                            <span>1 ЧАС</span>
+                        </div>
+                        <span class="amount">1100 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>2+2 АКЦИЯ</span>
+                            <span class="time">8:00 - 18:00</span>
+                        </div>
+                        <span class="amount">2200 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>ДЕНЬ ПАКЕТ</span>
+                            <span class="time">С 10:00 до 18:00</span>
+                        </div>
+                        <span class="amount">3500 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>НОЧЬ ПАКЕТ</span>
+                            <span class="time">С 23:00 до 8:00</span>
+                        </div>
+                        <span class="amount">3500 тг</span>
+                    </li>
+                </ul>
+                <a href="https://wa.me/77758885506" target="_blank" class="btn">Узнать наличие мест</a>
+            </div>
+
+            <!-- Super Gold -->
+            <div class="price-card">
+                <h3>Super Gold</h3>
+                <ul class="price-list">
+                    <li>
+                        <div>
+                            <span>1 ЧАС</span>
+                        </div>
+                        <span class="amount">1200 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>2+2 АКЦИЯ</span>
+                            <span class="time">8:00 - 18:00</span>
+                        </div>
+                        <span class="amount">2400 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>ДЕНЬ ПАКЕТ</span>
+                            <span class="time">С 10:00 до 18:00</span>
+                        </div>
+                        <span class="amount">4500 тг</span>
+                    </li>
+                    <li>
+                        <div>
+                            <span>НОЧЬ ПАКЕТ</span>
+                            <span class="time">С 23:00 до 8:00</span>
+                        </div>
+                        <span class="amount">4500 тг</span>
+                    </li>
+                </ul>
+                <p style="text-align: center; color: var(--accent-color); font-size: 0.85rem; margin-bottom: 1rem;">Вход на 2 этаж только через клубный аккаунт</p>
+                <a href="https://wa.me/77758885506" target="_blank" class="btn">Узнать наличие мест</a>
+            </div>
+        </div>
+
+        <div class="bonuses">
+            <h3>Бонусы на аккаунт</h3>
+            <div class="bonus-grid">
+                <div class="bonus-item">3000 <span>+ 1000</span></div>
+                <div class="bonus-item">5000 <span>+ 2000</span></div>
+                <div class="bonus-item">10000 <span>+ 5000</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specs" class="container" style="background: rgba(17, 17, 17, 0.8); border-radius: 20px; padding: 4rem 2rem; margin-top: 2rem; border: 1px solid rgba(176, 38, 255, 0.2);">
+        <h2>Характеристики ПК</h2>
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h3>Общий зал</h3>
+                <ul class="spec-list">
+                    <li><span class="label">Видеокарта</span><span class="value">Geforce RTX 3070TI</span></li>
+                    <li><span class="label">Процессор</span><span class="value">I5 13600KF</span></li>
+                    <li><span class="label">Мониторы</span><span class="value">Aoc 24 дюйма - 310Hz</span></li>
+                    <li><span class="label">Мышка</span><span class="value">Logitech G Pro Wireless</span></li>
+                    <li><span class="label">Клавиатура</span><span class="value">Hyper X Alloy FPS-Origins</span></li>
+                    <li><span class="label">Наушники</span><span class="value">Logitech G Pro</span></li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h3>Мини зал</h3>
+                <ul class="spec-list">
+                    <li><span class="label">Видеокарта</span><span class="value">Geforce RTX 4070</span></li>
+                    <li><span class="label">Процессор</span><span class="value">I5 13600K</span></li>
+                    <li><span class="label">Мониторы</span><span class="value">Asus 27 дюйм - 280Hz</span></li>
+                    <li><span class="label">Мышка</span><span class="value">Logitech G Pro Wireless</span></li>
+                    <li><span class="label">Клавиатура</span><span class="value">Hyper X Alloy Origins</span></li>
+                    <li><span class="label">Наушники</span><span class="value">Logitech G Pro</span></li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h3>Vip Gold</h3>
+                <ul class="spec-list">
+                    <li><span class="label">Видеокарта</span><span class="value">Asus RTX 5070</span></li>
+                    <li><span class="label">Процессор</span><span class="value">AMD Ryzen 7 7800X3D</span></li>
+                    <li><span class="label">Мониторы</span><span class="value">Asus ROG Strix 24 дюйма - 380Hz</span></li>
+                    <li><span class="label">Мышка</span><span class="value">Logitech Superlight</span></li>
+                    <li><span class="label">Клавиатура</span><span class="value">Hyper X Alloy Origins</span></li>
+                    <li><span class="label">Наушники</span><span class="value">Logitech G Pro</span></li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h3>Super Gold</h3>
+                <ul class="spec-list">
+                    <li><span class="label">Видеокарта</span><span class="value">Asus RTX 5070</span></li>
+                    <li><span class="label">Процессор</span><span class="value">AMD Ryzen 7 7800X3D</span></li>
+                    <li><span class="label">Мониторы</span><span class="value">Alienware 24 дюйма 360Hz</span></li>
+                    <li><span class="label">Мышка</span><span class="value">Logitech Superlight</span></li>
+                    <li><span class="label">Клавиатура</span><span class="value">Hyper X Alloy Origins</span></li>
+                    <li><span class="label">Наушники</span><span class="value">Logitech Lightspeed</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="games" class="container">
+        <h2>Список Игр</h2>
+        <div class="games-container">
+            <span class="game-tag">CS:GO</span>
+            <span class="game-tag">DOTA 2</span>
+            <span class="game-tag">PUBG</span>
+            <span class="game-tag">APEX LEGENDS</span>
+            <span class="game-tag">FORTNITE</span>
+            <span class="game-tag">VALORANT</span>
+            <span class="game-tag">GTA 5</span>
+            <span class="game-tag">COUNTER STRIKE 1.6</span>
+            <span class="game-tag">LEFT FOR DEAD</span>
+            <span class="game-tag">WORLD OF TANKS</span>
+            <span class="game-tag">LEAGUE OF LEGENDS</span>
+            <span class="game-tag">GENSHIN IMPACT</span>
+            <span class="game-tag">RUST</span>
+            <span class="game-tag">BLUR</span>
+            <span class="game-tag">FLOTAUT</span>
+            <span class="game-tag">RAINBOW SIX SIEGE</span>
+            <span class="game-tag">CALIBER</span>
+            <span class="game-tag">ESCAPE FROM TARKOV</span>
+            <span class="game-tag">DEAD BY DAYLIGHT</span>
+            <span class="game-tag">WAR THUNDER</span>
+            <span class="game-tag">ASSASIN CREED VALHALLA</span>
+            <span class="game-tag">SPLEET SECOND</span>
+            <span class="game-tag">DAYNIGHT LIGHT</span>
+            <span class="game-tag">CALL OF DUTY</span>
+            <span class="game-tag">CALL OF DUTY WARZONE</span>
+            <span class="game-tag">ICCUP WARCRAFT</span>
+            <span class="game-tag">HORIZON ZERO DAWN</span>
+            <span class="game-tag">READ DEAD REDEMPTION 2</span>
+            <span class="game-tag">GOD OF WAR</span>
+            <span class="game-tag">DAY GONE</span>
+            <span class="game-tag">METRO REDUX</span>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">INFINITY <span>CLUB</span></div>
+                <p class="address">📍 Ахмет Байтурсынулы 6</p>
+                <a href="https://wa.me/77758885506" target="_blank" class="btn">Связаться в WhatsApp</a>
+            </div>
+            <p class="copyright">© 2024 INFINITY GAME CLUB. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
